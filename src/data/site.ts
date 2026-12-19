@@ -7,11 +7,6 @@ export const contact = {
   github: "https://github.com/nicolasramos",
   linkedin: "https://www.linkedin.com/in/nramosdev/",
   blog: "https://nramos.dev/",
-  legal: {
-    notice: "https://nramos.dev/aviso-legal/",
-    privacy: "https://nramos.dev/privacidad/",
-    cookies: "https://nramos.dev/cookies/",
-  },
 };
 
 type PathMap = {
@@ -20,6 +15,9 @@ type PathMap = {
   projects: string;
   about: string;
   contact: string;
+  legalNotice: string;
+  privacy: string;
+  cookies: string;
   project: (slug: string) => string;
 };
 
@@ -32,6 +30,9 @@ const paths: Record<Locale, PathMap> = {
     projects: "/proyectos/",
     about: "/sobre-mi/",
     contact: "/contacto/",
+    legalNotice: "/aviso-legal/",
+    privacy: "/privacidad/",
+    cookies: "/cookies/",
     project: (slug: string) => `/proyectos/${slug}/`,
   },
   en: {
@@ -40,6 +41,9 @@ const paths: Record<Locale, PathMap> = {
     projects: "/en/projects/",
     about: "/en/about/",
     contact: "/en/contact/",
+    legalNotice: "/en/legal-notice/",
+    privacy: "/en/privacy/",
+    cookies: "/en/cookies/",
     project: (slug: string) => `/en/projects/${slug}/`,
   },
 };
@@ -56,6 +60,9 @@ const ROUTE_PAIRS: [string, string][] = [
   ["/proyectos/", "/en/projects/"],
   ["/sobre-mi/", "/en/about/"],
   ["/contacto/", "/en/contact/"],
+  ["/aviso-legal/", "/en/legal-notice/"],
+  ["/privacidad/", "/en/privacy/"],
+  ["/cookies/", "/en/cookies/"],
 ];
 
 function normalize(pathname: string): string {
