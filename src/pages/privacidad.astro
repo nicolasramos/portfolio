@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LegalBody from "../sections/LegalBody.astro";
+import { legalDocs } from "../data/legal";
+import t from "../i18n/es/index.ts";
+
+const doc = legalDocs.es.privacy;
+---
+
+<Layout
+  locale="es"
+  t={t}
+  title={`${doc.title} · Nicolás Ramos`}
+  description={doc.description}
+  current="other"
+>
+  <LegalBody locale="es" doc={doc} />
+</Layout>
